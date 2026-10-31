@@ -4,6 +4,31 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: InterVariable, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans--font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-laravel: #ff2d20;
+
+    --text-counter: 12rem;
+    --text-counter--line-height: 1;
+}
+
+/*
+ * Inline code set inside Inter text. Monospace spaces are ~0.6em wide versus
+ * Inter's ~0.23em, so pull the word gap and tracking in to keep the rhythm.
+ */
+@utility code-inline {
+    font-family: var(--font-mono);
+    word-spacing: -0.3em;
+    letter-spacing: -0.04em;
+}
+
+@utility hazard-stripes {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        var(--color-yellow-400) 0 --spacing(3),
+        var(--color-zinc-950) --spacing(3) --spacing(6)
+    );
 }
