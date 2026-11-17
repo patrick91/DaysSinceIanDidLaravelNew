@@ -53,7 +53,7 @@
 
                     <figure class="flex flex-col items-center gap-4 text-center">
                         <blockquote cite="{{ $tweetUrl }}" class="text-2xl/9 font-medium tracking-tight">
-                            <p class="relative before:absolute before:inline before:-translate-x-full before:content-['\201C'] after:inline after:content-['\201D']">I did it. Laravel New.</p>
+                            <p class="relative before:absolute before:inline before:-translate-x-full before:content-['\201C'] after:inline after:content-['\201D']">Get ready to reset the clock @patrick91 😬</p>
                         </blockquote>
                         <figcaption class="text-base/7 text-zinc-600 sm:text-sm/6 dark:text-zinc-400">
                             <a href="https://x.com/IanLandsman" class="font-semibold text-zinc-950 hover:underline dark:text-white">Ian Landsman</a>
@@ -61,6 +61,9 @@
                             <span aria-hidden="true">·</span>
                             <a href="{{ $tweetUrl }}" class="hover:underline"><time datetime="{{ $tweetedAt->toIso8601String() }}">{{ $tweetedAt->format('M j, Y') }}</time></a>
                         </figcaption>
+                        <p class="text-base/7 text-zinc-600 sm:text-sm/6 dark:text-zinc-400">
+                            Confessed on <a href="{{ $episodeUrl }}" class="font-semibold text-zinc-950 hover:underline dark:text-white">Mostly Technical 158: Oops!...Ian Did It Again</a>
+                        </p>
                     </figure>
                 </div>
             </main>
