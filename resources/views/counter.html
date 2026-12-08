@@ -34,22 +34,59 @@
                             <h1 id="counter-title" class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                                 <span data-unit>{{ unit }}</span> since Ian did <code class="code-inline font-bold">laravel new</code>
                             </h1>
+                            <p class="mt-2 text-base/7 text-zinc-600 dark:text-zinc-400">
+                                and <span data-clock class="font-mono text-lg font-medium text-zinc-950 tabular-nums dark:text-white">{{ clock }}</span> on the clock
+                            </p>
                         </div>
 
                         <dl class="grid divide-y divide-zinc-950/10 border-t border-zinc-950/10 text-center sm:grid-cols-2 sm:divide-x sm:divide-y-0 dark:divide-white/10 dark:border-white/10">
                             <div class="flex flex-col gap-1 p-6">
-                                <dt class="text-base/7 font-medium sm:text-sm/6">Last incident</dt>
-                                <dd class="text-base/7 text-zinc-600 sm:text-sm/6 dark:text-zinc-400">
-                                    <a href="{{ tweet_url }}" class="text-zinc-950 underline decoration-zinc-950/20 underline-offset-4 hover:decoration-zinc-950 dark:text-white dark:decoration-white/30 dark:hover:decoration-white">
+                                <dt class="text-base/7 text-zinc-500 sm:text-sm/6 dark:text-zinc-400">Last incident</dt>
+                                <dd class="flex flex-col items-center gap-1">
+                                    <a href="{{ tweet_url }}" class="text-base/7 font-semibold text-zinc-950 underline decoration-zinc-950/20 underline-offset-4 hover:decoration-zinc-950 dark:text-white dark:decoration-white/30 dark:hover:decoration-white">
                                         <time datetime="{{ tweeted_at }}">{{ tweeted_at|date("%b %-d, %Y · %-I:%M %p %Z") }}</time>
                                     </a>
+                                    <p class="text-base/7 text-zinc-600 sm:text-sm/6 dark:text-zinc-400">
+                                        Confessed on <a href="{{ tweet_url }}" class="text-zinc-950 underline decoration-zinc-950/20 underline-offset-4 hover:decoration-zinc-950 dark:text-white dark:decoration-white/30 dark:hover:decoration-white">X</a>
+                                    </p>
                                 </dd>
                             </div>
                             <div class="flex flex-col gap-1 p-6">
-                                <dt class="text-base/7 font-medium sm:text-sm/6">Time on the clock</dt>
-                                <dd data-clock class="font-mono text-base/7 text-zinc-600 tabular-nums sm:text-sm/6 dark:text-zinc-400">{{ clock }}</dd>
+                                <dt class="text-base/7 text-zinc-500 sm:text-sm/6 dark:text-zinc-400">Longest run</dt>
+                                <dd class="flex flex-col items-center gap-1">
+                                    <p class="text-base/7 font-semibold">{{ longest_run.days }} {{ "day" if longest_run.days == 1 else "days" }}</p>
+                                    <p class="text-base/7 text-zinc-600 sm:text-sm/6 dark:text-zinc-400">
+                                        {%- if longest_run.ended_at %}
+                                            {%- set same_year = longest_run.started_at|date("%Y") == longest_run.ended_at|date("%Y") %}
+                                            <time datetime="{{ longest_run.started_at }}">{{ longest_run.started_at|date("%b %-d" if same_year else "%b %-d, %Y") }}</time> – <time datetime="{{ longest_run.ended_at }}">{{ longest_run.ended_at|date("%b %-d, %Y") }}</time>
+                                        {%- else %}
+                                            Since <time datetime="{{ longest_run.started_at }}">{{ longest_run.started_at|date("%b %-d, %Y") }}</time>
+                                        {%- endif %}
+                                    </p>
+                                </dd>
                             </div>
                         </dl>
+
+                        {% set hits = history.days|selectattr("incidents")|list %}
+                        <div class="border-t border-zinc-950/10 px-6 pt-6 pb-7 sm:px-12 dark:border-white/10">
+                            <div class="mb-3 flex items-baseline justify-between">
+                                <h2 class="font-mono text-sm/6 font-medium tracking-wide text-zinc-500 uppercase dark:text-zinc-400">Last 90 days</h2>
+                                <p class="text-base/7 text-zinc-600 sm:text-sm/6 dark:text-zinc-400">{{ history.incidents }} {{ "incident" if history.incidents == 1 else "incidents" }}</p>
+                            </div>
+                            <div
+                                role="img"
+                                aria-label="{% if hits %}Incidents on {% for day in hits %}{{ day.date|date("%b %-d, %Y" if loop.last else "%b %-d") }}{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}{% else %}No incidents{% endif %}"
+                                class="grid h-8 grid-cols-90"
+                            >
+                                {%- for day in history.days %}
+                                <span class="w-[64%] {{ 'bg-zinc-950 dark:bg-white' if day.incidents else 'bg-zinc-950/10 dark:bg-white/10' }}"></span>
+                                {%- endfor %}
+                            </div>
+                            <div class="mt-2 flex justify-between font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                                <time datetime="{{ history.days[0].date }}">{{ history.days[0].date|date("%b %-d") }}</time>
+                                <span>Today</span>
+                            </div>
+                        </div>
                     </section>
 
                     <figure class="flex flex-col items-center gap-4 text-center">
@@ -67,7 +104,7 @@
             </main>
 
             <footer class="py-8">
-                <p class="mx-auto max-w-2xl px-4 text-center text-base/7 text-zinc-500 sm:px-6 sm:text-sm/6 dark:text-zinc-400">Built with <code class="code-inline font-[450]">laravel new</code>, naturally.</p>
+                <p class="mx-auto max-w-2xl px-4 text-center text-base/7 text-zinc-500 sm:px-6 sm:text-sm/6 dark:text-zinc-400">Built with <code class="code-inline font-[450]">laravel new --rust</code>, naturally.</p>
             </footer>
         </div>
     </body>
