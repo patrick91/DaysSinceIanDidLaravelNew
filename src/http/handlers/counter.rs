@@ -2,11 +2,10 @@ use laravel::prelude::*;
 use laravel::time::Timestamp;
 use laravel::view::View;
 
-// "Get ready to reset the clock" posted at 12:44 PM GMT on Nov 16, 2026,
-// ahead of Mostly Technical 158, where he laravel new'd LaraJobs...
-const TWEETED_AT: &str = "2026-11-16T12:44:00Z";
-const TWEET_URL: &str = "https://x.com/IanLandsman/status/2122309882250735637";
-const EPISODE_URL: &str = "https://mostlytechnical.com/episodes/158-oops-ian-did-it-again";
+// "Oh shit yes!!!!" posted at 11:18 PM GMT on Dec 8, 2026, owning up to the
+// internal tool he laravel new'd that Monday...
+const TWEETED_AT: &str = "2026-12-08T23:18:00Z";
+const TWEET_URL: &str = "https://x.com/IanLandsman/status/2130441955117085007";
 
 const SECONDS_PER_DAY: i64 = 86_400;
 
@@ -19,7 +18,6 @@ pub async fn show() -> View {
         data! {
             tweeted_at,
             tweet_url => TWEET_URL,
-            episode_url => EPISODE_URL,
             days => elapsed / SECONDS_PER_DAY,
             clock => clock(elapsed % SECONDS_PER_DAY),
         },
