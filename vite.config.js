@@ -6,13 +6,14 @@ export default defineConfig({
     plugins: [
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.js'],
-            refresh: true,
+            refresh: ['resources/views/**'],
+            // The Rust server uses HTTP by default.
+            detectTls: false,
         }),
         tailwindcss(),
     ],
     server: {
-        watch: {
-            ignored: ['**/storage/framework/views/**'],
-        },
+        // The app writes to storage/ and Cargo to target/: neither is a change to the frontend.
+        watch: { ignored: ['**/storage/**', '**/target/**'] },
     },
 });
