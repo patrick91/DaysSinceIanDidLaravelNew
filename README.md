@@ -1,34 +1,39 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Days since Ian did `laravel new`
 
-## About Laravel
+**[dayssinceiandidlaravelnew.com](https://dayssinceiandidlaravelnew.com)**
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+A workplace safety sign for [Ian Landsman](https://x.com/IanLandsman), who keeps running `laravel new` and owning up to it on X. The site counts the days, and the hours, minutes and seconds, since his last confession. It also shows the longest run he has managed and every incident in the last 90 days.
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+It's built with `laravel new --rust`, naturally: a [Laravel for Rust](https://laravel.com/rust/docs) app that renders a single MiniJinja view styled with Tailwind. There's no database.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Running it locally
 
-## Learning Laravel
+You need Rust 1.99+ and Node.
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
+```sh
+cargo run -- key:generate
+npm install
+npm run dev
+```
 
-## Code of Conduct
+`key:generate` creates `.env` from `.env.example` with a fresh key. Then open http://localhost:8000. `npm run dev` runs the app and Vite together, and restarts the app when you change the Rust code.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Tests
 
-## Security Vulnerabilities
+```sh
+cargo test
+```
 
-Please review [our security policy](https://github.com/laravel/rust/security/policy) on how to report security vulnerabilities.
+The tests move the clock with `app.travel_to(...)`, so they check the counter, the longest run and the 90-day history at exact moments.
 
-## License
+## When Ian does it again
 
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. Add the time of his tweet to the end of `INCIDENTS` in [`src/http/handlers/counter.rs`](src/http/handlers/counter.rs), and point `TWEET_URL` at it.
+2. Update the quote in [`resources/views/counter.html`](resources/views/counter.html).
+3. Update the times in [`tests/counter.rs`](tests/counter.rs).
+
+The counter, the longest run and the 90-day strip all follow from `INCIDENTS`.
+
+## Deploying
+
+The site runs on [Laravel Cloud](https://cloud.laravel.com) and deploys on every push to `main`.
